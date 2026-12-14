@@ -8,44 +8,38 @@ A lightweight Windows dashboard for monitoring folder-based workflows and queues
 
 Whether you're managing operational document queues, Kanban-style workflows, or AI processes with human review stages, keeping track of multiple folders can quickly turn into a game of whack-a-mole.
 
-**FolderGrid** provides a simple visual overview of workflow stages, queue sizes, bottlenecks, and exceptions on a single screen.
+**FolderGrid** gives you a clear bird's-eye view of workflow stages, queue sizes, bottlenecks, and exceptions on a single screen.
 
 ## Features
 
-- Monitor up to 20 folders in a 5 × 4 grid
-- Organise folders into workflows
-- File type filtering (`*.pdf`, `*.xlsx`, `*.csv`, `*.*`, or custom patterns)
-- Optional subfolder counting
-- Configurable queue thresholds
-- Colour-coded queue status indicators
-- Visual shimmer when counts change
-- One-click folder access
-- Dark and light modes
-- Fullscreen and compact layouts
-- Local JSON configuration
-- Zero external dependencies
-
-## Example Uses
-
-- Kanban-style workflows
-- Document review workflows
-- Human-in-the-loop (HITL) AI processes
+- **5 × 4 Workflow Grid:** Monitor up to 20 folders organized under customizable column headers with optional vertical or horizontal grid dividers.
+- **Real-Time + Backup Sync:** Instant updates via `FileSystemWatcher` paired with a configurable periodic backup sweep (`5m`, `15m`, or `30m`).
+- **Drag-and-Drop Setup:** Drop a folder (or a sample file to auto-detect its extension) directly onto any card slot, or click to configure manually.
+- **Smart Filtering & Offsets:** Filter by single file extension (`*.pdf`, `*.xlsx`, `*.csv`, `*.*`, or custom), include subfolders, and apply positive/negative count offsets (e.g. `-1` to ignore a template file).
+- **Visual Alerts & Themes:** 8 color palettes, green/red alert thresholds, dark/light themes, fullscreen/compact views, and a subtle shimmer animation when counts change.
+- **Minimal System Tray Badge:** Left-click the tray icon (or press `Esc`) to toggle window visibility while keeping a live green/red alert counter in your taskbar.
+- **Zero Dependencies:** Single `.ps1` script built on native Windows Forms and GDI+—no installers, admin rights, or external packages required.
 
 ## Requirements
 
-- Windows
-- PowerShell 5.1 or later
-
-> No installers, third-party libraries, databases, cloud services, or external packages required.
+- Windows 10 / 11
+- PowerShell 7.0+ (also compatible with Windows PowerShell 5.1)
 
 ## Quick Start
 
-1. Download `FolderGrid.ps1`
-2. Run with PowerShell
-3. Click **Setup Cards**
-4. Link folders to cards
-5. Optionally add workflow column titles
-6. Click **Done Setup** to begin monitoring
+1. Download `FolderGrid.ps1` and run it with PowerShell.
+2. Click the **Setup** sliders icon (top-left) to enter Setup Mode.
+3. Click any card or column header to configure—or drag and drop a folder or sample file onto a card slot.
+4. Click **Done** (or press `Esc`) to switch to Live monitoring.
+
+## Controls & Shortcuts
+
+- **Click active card:** Open its folder in File Explorer
+- **Left-click Tray icon:** Show or hide FolderGrid
+- **Setup Mode toolbar:** Toggle column dividers (`Lines`) or adjust the periodic background sweep interval (`Fallback: 5m / 15m / 30m`)
+- **`F5`:** Refresh counts immediately
+- **`F11`:** Toggle Fullscreen / Compact view
+- **`Esc`:** Exit Setup Mode, or hide window to System Tray
 
 ## Example Workflow
 
@@ -56,8 +50,6 @@ Process
 ├─ Approval
 └─ Complete
 ```
-
-Each stage points to a folder. FolderGrid displays the file count for each stage, helping you spot bottlenecks, exceptions, and backlogs at a glance.
 
 ## License
 
